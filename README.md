@@ -1,0 +1,84 @@
+# Fraxtal WebXR Experience
+
+A basic WebXR project built with Godot, designed to run in virtual reality (VR) browsers and devices.
+
+## Features
+
+- WebXR VR support for immersive experiences
+- Fallback controls for non-VR environments
+- Basic 3D scene with interactive elements
+- Ready for export to web platforms
+
+## Prerequisites
+
+- Godot Engine 4.x (with WebXR support)
+- A WebXR-compatible browser (Chrome, Firefox with extensions, etc.)
+- VR headset (optional, fallback controls available)
+
+## Project Structure
+
+```
+fraxtal_webxr_project/
+├── project.godot          # Godot project configuration
+├── export_presets.cfg     # Export settings for web
+├── index.html             # Custom HTML template for WebXR
+├── default_env.tres       # Default environment settings
+├── icon.svg               # Project icon
+├── scenes/
+│   ├── Main.tscn          # Main scene
+│   └── Main.tscn.gd       # Main scene script
+├── scripts/
+│   └── WebXRInterface.gd  # WebXR functionality
+├── assets/                # 3D models, textures, etc.
+├── scripts/               # Additional scripts
+└── addons/                # Godot addons
+```
+
+## Getting Started
+
+1. Open this project in Godot 4.x
+2. Make sure you have the WebXR export templates installed
+3. Select "Main.tscn" as your main scene in Project Settings
+4. Export for the Web platform using the provided export preset
+
+## WebXR Implementation
+
+The project includes:
+
+- WebXR initialization and session management
+- VR head pose tracking
+- Fallback mouse/keyboard controls
+- Session state handling
+- Basic WebXR event handling
+
+## Exporting for Web
+
+1. In Godot editor, go to `Project > Export`
+2. Select the "Web" preset
+3. Click "Export Project" and choose a destination
+4. Host the exported files on a web server with HTTPS (required for WebXR)
+
+## Testing
+
+- For VR testing: Use a WebXR-compatible browser with a VR headset
+- For fallback testing: Use any modern browser with mouse/keyboard controls
+- Movement: Arrow keys or WASD
+- Look around: Mouse movement
+
+## Notes
+
+- WebXR requires HTTPS to work in browsers (except localhost for development)
+- Not all browsers support WebXR - check compatibility before deployment
+- VR controllers are supported but not fully implemented in this basic example
+
+## Troubleshooting
+
+- If WebXR doesn't work, check browser compatibility and security requirements
+- Make sure your VR headset is properly connected and configured
+- Check browser console for WebXR-related errors
+
+## Resources
+
+- [Godot WebXR Documentation](https://docs.godotengine.org/en/stable/tutorials/xr/webxr.html)
+- [WebXR Device API](https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API)
+- [WebXR Samples](https://immersive-web.github.io/webxr-samples/)

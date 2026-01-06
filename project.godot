@@ -1,0 +1,45 @@
+; Project configuration file for Godot WebXR project
+[application]
+
+config/name="Fraxtal WebXR Experience"
+config/description="A basic WebXR project built with Godot"
+config/version="1.0.0"
+config/icon="res://icon.svg"
+run/main_scene="res://scenes/Main.tscn"
+
+[debug]
+
+settings/enable_remote_debugging=false
+
+[display]
+
+window/size/viewport_width=1024
+window/size/viewport_height=600
+window/size/resizable=true
+window/always_on_top=false
+window/fullscreen=false
+stretch/mode="viewport"
+stretch/scale=1
+window/vsync/vsync_mode=1
+
+[input]
+
+[left_click]
+	deadzone = 0.5
+	actions = [ { "event":InputEventMouseButton( "button_index:0,pressed:true,position:(0, 0),global_position:(0, 0),button_mask:1,tilt:(0, 0),rotation:0,pressure:0,pen_inverted:false,canvas_idx:0,window_id:0" ) } ]
+
+[right_click]
+	deadzone = 0.5
+	actions = [ { "event":InputEventMouseButton( "button_index:1,pressed:true,position:(0, 0),global_position:(0, 0),button_mask:2,tilt:(0, 0),rotation:0,pressure:0,pen_inverted:false,canvas_idx:0,window_id:0" ) } ]
+
+[rendering]
+
+quality/3d_use_lightmap_cache_preview=false
+environment/default_environment="res://default_env.tres"
+
+[webxr]
+
+webxr/enable_ar=false
+webxr/enable_vr=true
+webxr/fallback_to_mouse=true
+webxr/requested_ref_space_types="local-floor,local,bounded-floor"

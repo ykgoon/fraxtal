@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fraxtal WebXR Experience</title>
+    <style type="text/css">
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #000000; 
+        }
+        #canvas-container { 
+            display: block; 
+            width: 100%; 
+            height: 100vh; 
+        }
+        #webxr-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #webxr-button:hover {
+            background-color: #45a049;
+        }
+        #webxr-button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        #loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div id="loading">Loading WebXR Experience...</div>
+    <div id="canvas-container"></div>
+    <button id="webxr-button" disabled>Enter VR</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/webxr-polyfill@latest/build/webxr-polyfill.min.js"></script>
+    <script>
+        // Initialize WebXR polyfill if needed
+        if (!navigator.xr) {
+            new WebXRPolyfill();
+        }
+
+        // Check for WebXR support
+        let xrButton = document.getElementById('webxr-button');
+        let canvasContainer = document.getElementById('canvas-container');
+        
+        if ('xr' in navigator) {
+            navigator.xr.isSessionSupported('immersive-vr').then((supported) => {
+                if (supported) {
+                    xrButton.disabled = false;
+                    xrButton.textContent = 'Enter VR';
+                    xrButton.onclick = () => startWebXRSession();
+                } else {
+                    xrButton.textContent = 'VR Not Supported';
+                }
+            });
+        } else {
+            xrButton.textContent = 'WebXR Not Available';
+        }
+
+        function startWebXRSession() {
+            xrButton.textContent = 'Starting VR...';
+            xrButton.disabled = true;
+            
+            navigator.xr.requestSession('immersive-vr', {
+                requiredFeatures: ['local-floor', 'bounded-floor']
+            }).then((session) => {
+                // Session started successfully
+                xrButton.textContent = 'In VR';
+                
+                // Add session ended listener
+                session.addEventListener('end', () => {
+                    xrButton.textContent = 'Enter VR';
+                    xrButton.disabled = false;
+                });
+            }).catch((err) => {
+                console.error('Error starting WebXR session:', err);
+                xrButton.textContent = 'Enter VR';
+                xrButton.disabled = false;
+            });
+        }
+    </script>
+
+    <!-- Godot will be embedded here -->
+    <script src="webxr_project.js"></script>
+    <script>
+        const options = {
+            canvas: document.getElementById('canvas-container').appendChild(document.createElement('canvas')),
+            executable: 'webxr_project',
+            arguments: [],
+            canvasResizePolicy: 2,
+            persistentDrops: false,
+            unloadAfterInit: false,
+            disableAudio: false,
+            enableWebXR: true
+        };
+        
+        // Hide loading text when Godot starts
+        Module = Godot(options);
+        Module.onRuntimeInitialized = () => {
+            document.getElementById('loading').style.display = 'none';
+        };
+    </script>
+</body>
+</html>
