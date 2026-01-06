@@ -41,6 +41,32 @@ fraxtal_webxr_project/
 3. Select "Main.tscn" as your main scene in Project Settings
 4. Export for the Web platform using the provided export preset
 
+## Development Workflow
+
+This project includes a live-coding setup for rapid development:
+
+### Prerequisites for Live Development
+```bash
+# Install inotify-tools for file watching
+sudo pacman -S inotify-tools
+
+# Install browser-sync
+npm install -g browser-sync
+```
+
+### Available Make Commands
+- `make build` - Build the Godot project for Web
+- `make watch` - Watch for changes and automatically rebuild
+- `make serve` - Serve the built project with BrowserSync
+- `make dev` - Run watch and serve in parallel for live development
+- `make clean` - Remove build artifacts
+
+### Live Development Setup
+For a split-screen live coding setup:
+1. Run `make dev` to start watching files and serving the project
+2. Open your browser to http://localhost:8000
+3. Make changes to your Godot scripts/scenes and see them automatically rebuild and refresh in the browser
+
 ## WebXR Implementation
 
 The project includes:
