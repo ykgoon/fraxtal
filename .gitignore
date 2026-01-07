@@ -1,0 +1,49 @@
+# Godot-specific ignores
+.godot/
+*.import
+*.import*
+export_presets.cfg
+
+# Build outputs
+build/
+dist/
+bin/
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+*.tmp
+
+# Editor-specific files
+*.user
+*.userprefs
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Generated files
+*.gen.cpp
+*.gen.h
+
+# Asset cache
+.cache/
