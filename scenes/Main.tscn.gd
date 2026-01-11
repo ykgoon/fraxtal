@@ -1,17 +1,19 @@
 extends Node3D
 
-@onready var camera = $Camera3D
-@onready var cube = $Cube
-@onready var webxr_interface = null
+var camera: Camera3D
+var webxr_interface: WebXRInterface = null
 
 var webxr_available = false
 
 func _ready():
+    # Setup basic scene elements first (creates camera)
+    setup_scene()
+    
     # Initialize WebXR
     initialize_webxr()
-
-    # Setup basic scene elements
-    setup_scene()
+    
+    # Initialize fractal skybox system (depends on camera)
+    setup_fractal_system()
 
 func initialize_webxr():
     if Engine.has_singleton("WebXRInterface"):
@@ -59,16 +61,6 @@ func _on_session_ended():
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func setup_scene():
-    # Create a basic cube to interact with
-    cube = MeshInstance3D.new()
-    cube.name = "Cube"
-    cube.mesh = BoxMesh.new()
-    cube.mesh.size = Vector3(0.2, 0.2, 0.2)
-    cube.material_override = StandardMaterial3D.new()
-    cube.material_override.albedo_color = Color(0.8, 0.3, 0.1)
-    add_child(cube)
-    cube.position = Vector3(0, 1, -1)  # Position in front of camera at waist height
-
     # Create a floor
     var floor = MeshInstance3D.new()
     floor.name = "Floor"
@@ -88,8 +80,20 @@ func setup_scene():
     # Create a camera
     camera = Camera3D.new()
     camera.name = "Camera3D"
+    camera.current = true
     add_child(camera)
     camera.position = Vector3(0, 1.6, 0)  # Eye level height
+
+func setup_fractal_system():
+    # Add fractal skybox system
+    var skybox_manager = preload("res://scripts/SkyboxManager.gd").new()
+    skybox_manager.name = "SkyboxManager"
+    add_child(skybox_manager)
+    
+    # Connect to WebXR events for fractal updates
+    # Note: SkyboxManager now handles its own WebXR connections
+    
+    print("Main: Fractal skybox system initialized")
 
 func _process(delta):
     # Update WebXR if available
@@ -99,6 +103,9 @@ func _process(delta):
     else:
         # Fallback to mouse/keyboard controls
         handle_fallback_controls(delta)
+
+func get_webxr_interface():
+    return webxr_interface
 
 func handle_fallback_controls(delta):
     # Simple movement controls for testing without VR

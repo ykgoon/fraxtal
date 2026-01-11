@@ -24,15 +24,16 @@ npm install -g browser-sync
 ```
 
 ### Available Make Commands
-- `make build` - Build the Godot project for Web
 - `make watch` - Watch for changes and automatically rebuild
-- `make serve` - Serve the built project with BrowserSync
-- `make dev` - Run watch and serve in parallel for live development
 - `make clean` - Remove build artifacts
 
 ### Workflow
-For live development, run `make dev` which will:
+For live development:
 1. Build the project initially
 2. Watch for changes to .gd, .tscn, .tres, .shader, and .gdshader files
 3. Automatically rebuild when changes are detected
 4. Serve the project at http://localhost:8000 with auto-refresh
+
+# Testing
+
+the build outcome is being tested on Firefox desktop with WebXR emulation.

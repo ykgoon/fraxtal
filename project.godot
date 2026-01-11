@@ -35,7 +35,7 @@ window/vsync/vsync_mode=1
 [rendering]
 
 quality/3d_use_lightmap_cache_preview=false
-environment/default_environment="res://default_env.tres"
+environment/default_environment="res://environments/FractalEnvironment.tres"
 
 [webxr]
 
