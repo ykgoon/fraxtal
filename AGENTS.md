@@ -8,32 +8,10 @@ The kaleiscope would zoom in infinitely where the user is facing initially, and 
 
 # Development
 
-Send commands to Godot in *headless* mode.
-
-## Live Development Setup
-
-This project includes a live-coding environment for rapid iteration:
-
-### Prerequisites
-```bash
-# Install inotify-tools for file watching
-sudo pacman -S inotify-tools
-
-# Install browser-sync
-npm install -g browser-sync
-```
-
-### Available Make Commands
-- `make watch` - Watch for changes and automatically rebuild
-- `make clean` - Remove build artifacts
-
-### Workflow
-For live development:
-1. Build the project initially
-2. Watch for changes to .gd, .tscn, .tres, .shader, and .gdshader files
-3. Automatically rebuild when changes are detected
-4. Serve the project at http://localhost:8000 with auto-refresh
+When commands need to be sent to Godot, do it in *headless* mode.
 
 # Testing
 
-the build outcome is being tested on Firefox desktop with WebXR emulation.
+After code has been edited, defer to human user to judge the results rather than checking it yourself.
+
+The build result is currently being live-tested on Firefox desktop with WebXR emulation, you shall not launch another server instance.

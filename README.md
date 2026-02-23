@@ -15,6 +15,53 @@ A basic WebXR project built with Godot, designed to run in virtual reality (VR) 
 - A WebXR-compatible browser (Chrome, Firefox with extensions, etc.)
 - VR headset (optional, fallback controls available)
 
+## Installing Godot Engine
+
+### Linux
+
+1. Download the latest Godot 4.x release from the [official website](https://godotengine.org/download/)
+2. Extract the downloaded archive:
+   ```bash
+   tar -xzf Godot_v4.x_linux.x86_64.zip
+   ```
+3. Move the executable to a directory in your PATH:
+   ```bash
+   sudo mv Godot_v4.x_linux.x86_64 /usr/local/bin/godot
+   ```
+4. Verify installation:
+   ```bash
+   godot --version
+   ```
+
+Alternatively, install via package manager:
+```bash
+# Arch Linux
+sudo pacman -S godot
+
+# Ubuntu/Debian (may have older version)
+sudo apt install godot
+```
+
+### Windows
+
+1. Download the Godot 4.x Standard or .NET version from the [official website](https://godotengine.org/download/)
+2. Extract the ZIP file to a preferred location
+3. Run `Godot_v4.x.exe`
+
+### macOS
+
+1. Download the Godot 4.x release for macOS from the [official website](https://godotengine.org/download/)
+2. Drag the Godot application to your Applications folder
+3. Launch Godot from Applications
+
+### WebXR Export Templates
+
+After installing Godot:
+
+1. Download the export templates from the [Godot download page](https://godotengine.org/download/)
+2. In Godot, go to `Editor > Manage Export Templates > Download and Install`
+3. Select the WebXR export template for web builds
+
 ## Project Structure
 
 ```
